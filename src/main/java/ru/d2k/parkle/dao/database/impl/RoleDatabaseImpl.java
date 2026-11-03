@@ -1,9 +1,10 @@
-package ru.d2k.parkle.dao.database.role;
+package ru.d2k.parkle.dao.database.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
+import ru.d2k.parkle.dao.database.RoleDatabase;
 import ru.d2k.parkle.entity.RoleEntity;
 import ru.d2k.parkle.repository.RoleEntityRepository;
 import java.util.List;
@@ -13,7 +14,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Primary
 @Component
-public class RolePostgresDatabase implements RoleDatabase {
+public class RoleDatabaseImpl implements RoleDatabase {
 
     @Autowired
     private final RoleEntityRepository repository;

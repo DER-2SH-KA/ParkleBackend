@@ -1,6 +1,5 @@
-package ru.d2k.parkle.dao.database.user;
+package ru.d2k.parkle.dao.database;
 
-import ru.d2k.parkle.dao.database.BasicCrudDatabase;
 import ru.d2k.parkle.entity.UserEntity;
 import java.util.Optional;
 import java.util.UUID;

@@ -1,9 +1,10 @@
-package ru.d2k.parkle.dao.database.user;
+package ru.d2k.parkle.dao.database.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
+import ru.d2k.parkle.dao.database.UserDatabase;
 import ru.d2k.parkle.entity.UserEntity;
 import ru.d2k.parkle.repository.UserEntityRepository;
 import java.util.List;
@@ -13,7 +14,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Component
 @Primary
-public class UserPostgresDatabase implements UserDatabase {
+public class UserDatabaseImpl implements UserDatabase {
 
     @Autowired
     private final UserEntityRepository repository;

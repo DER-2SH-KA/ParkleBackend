@@ -1,6 +1,5 @@
-package ru.d2k.parkle.dao.database.website;
+package ru.d2k.parkle.dao.database;
 
-import ru.d2k.parkle.dao.database.BasicCrudDatabase;
 import ru.d2k.parkle.entity.WebsiteEntity;
 import java.util.List;
 import java.util.UUID;

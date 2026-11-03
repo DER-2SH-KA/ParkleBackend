@@ -1,8 +1,9 @@
-package ru.d2k.parkle.dao.database.websitetag;
+package ru.d2k.parkle.dao.database.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
+import ru.d2k.parkle.dao.database.WebsiteTagDatabase;
 import ru.d2k.parkle.entity.WebsiteTagEntity;
 import ru.d2k.parkle.repository.WebsiteTagEntityRepository;
 import java.util.List;
@@ -12,7 +13,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Primary
 @Component
-public class WebsiteTagPostgresDatabase implements WebsiteTagDatabase {
+public class WebsiteTagDatabaseImpl implements WebsiteTagDatabase {
 
     private final WebsiteTagEntityRepository repository;
 

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import ru.d2k.parkle.dao.database.impl.RoleDatabaseImpl;
 import ru.d2k.parkle.entity.RoleEntity;
 import ru.d2k.parkle.repository.RoleEntityRepository;
 import java.util.List;
@@ -14,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class RolePostgresDatabaseTest {
+class RoleDatabaseImplTest {
 
     private final List<RoleEntity> ROLES = List.of(ROLE_ENTITY);
 
@@ -22,7 +23,7 @@ class RolePostgresDatabaseTest {
     private RoleEntityRepository repository;
 
     @InjectMocks
-    private RolePostgresDatabase database;
+    private RoleDatabaseImpl database;
 
     // save.
     @Test

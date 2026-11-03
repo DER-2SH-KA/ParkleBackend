@@ -1,9 +1,10 @@
-package ru.d2k.parkle.dao.database.website;
+package ru.d2k.parkle.dao.database.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
+import ru.d2k.parkle.dao.database.WebsiteDatabase;
 import ru.d2k.parkle.entity.WebsiteEntity;
 import ru.d2k.parkle.repository.WebsiteEntityRepository;
 import java.util.List;
@@ -13,7 +14,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Primary
 @Component
-public class WebsitePostgresDatabase implements WebsiteDatabase {
+public class WebsiteDatabaseImpl implements WebsiteDatabase {
 
     @Autowired
     private final WebsiteEntityRepository repository;

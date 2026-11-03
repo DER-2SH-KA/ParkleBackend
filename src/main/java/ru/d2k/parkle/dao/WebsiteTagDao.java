@@ -3,7 +3,7 @@ package ru.d2k.parkle.dao;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
-import ru.d2k.parkle.dao.database.websitetag.WebsiteTagDatabase;
+import ru.d2k.parkle.dao.database.WebsiteTagDatabase;
 import ru.d2k.parkle.dto.WebsiteTagUpdateDto;
 import ru.d2k.parkle.entity.WebsiteTagEntity;
 import ru.d2k.parkle.model.domain.User;

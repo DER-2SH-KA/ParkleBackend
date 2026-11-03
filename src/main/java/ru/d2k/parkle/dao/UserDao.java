@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import ru.d2k.parkle.dao.database.user.UserDatabase;
+import ru.d2k.parkle.dao.database.UserDatabase;
 import ru.d2k.parkle.dto.UserUpdateDto;
 import ru.d2k.parkle.entity.UserEntity;
 import ru.d2k.parkle.model.domain.User;
