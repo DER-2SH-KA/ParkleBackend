@@ -21,9 +21,7 @@ import ru.d2k.parkle.service.rest.WebsiteService;
 import ru.d2k.parkle.utils.mapper.WebsiteMapper;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -56,7 +54,7 @@ public class WebsiteServiceImpl implements WebsiteService {
 
         log.info("Getting websites by user login: {}...", userDetails.getUsername());
 
-        List<Website> websites = dao.getAllByUserLogin(userDetails.getCache());
+        List<Website> websites = dao.getAllByUserLogin(userDetails.getDomain());
 
         log.info("Websites was found: {}", websites.size());
 
@@ -71,7 +69,7 @@ public class WebsiteServiceImpl implements WebsiteService {
         CustomUserDetails userDetails = (CustomUserDetails) SecurityContextHolder.getContext()
                 .getAuthentication().getPrincipal();
 
-        UserEntity userEntity = userDao.getReferenceById(userDetails.getCache().id());
+        UserEntity userEntity = userDao.getReferenceById(userDetails.getDomain().id());
         List<WebsiteTagEntity> tagEntities = createWebsiteDto.tags().stream()
                 .map(dto -> websiteTagDao.getReferenceById(dto.id()))
                 .toList();

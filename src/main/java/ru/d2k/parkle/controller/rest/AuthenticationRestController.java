@@ -59,7 +59,7 @@ public class AuthenticationRestController {
 
     @GetMapping("/isAuthed")
     public ResponseEntity<?> isUserAuthenticated() {
-        Optional<UserResponseDto> userResponseDto = service.getUserResponseDtoFromSecurityContext();
+        Optional<UserResponseDto> userResponseDto = service.getAuthedUserDataOrEmpty();
 
         return userResponseDto.isPresent() ? ResponseEntity.ok(userResponseDto.get()) :
                     new ResponseEntity<>(new ErrorResponseDto("Пользователь не авторизован в системе",

@@ -12,5 +12,5 @@ public interface AuthenticationService {
     UserResponseDto updateByLoginAndUpdateJwt(String login, UserUpdateDto userUpdateDto, HttpServletResponse response);
     boolean deleteByLoginAndUnauthorizeUser(String login, HttpServletResponse response);
     void logout(HttpServletResponse response);
-    Optional<UserResponseDto> getUserResponseDtoFromSecurityContext();
+    Optional<UserResponseDto> getAuthedUserDataOrEmpty();
 }

@@ -21,13 +21,13 @@ public class CustomUserDetails implements UserDetails, CredentialsContainer {
     private Set<GrantedAuthority> grantedAuthorities = new HashSet<>();
 
     @Getter
-    private final User cache;
+    private final User domain;
 
-    public CustomUserDetails(User cache) {
-        this.cache = cache;
-        this.username = cache.login();
-        this.password = cache.hashedPassword();
-        this.grantedAuthorities = cache.roles().stream()
+    public CustomUserDetails(User domain) {
+        this.domain = domain;
+        this.username = domain.login();
+        this.password = domain.hashedPassword();
+        this.grantedAuthorities = domain.roles().stream()
                 .map(role -> new SimpleGrantedAuthority(role.name()))
                 .collect(Collectors.toSet());
     }

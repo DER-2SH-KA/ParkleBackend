@@ -3,6 +3,7 @@ package ru.d2k.parkle.service.rest.impl;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -35,7 +36,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     @Override
     @Transactional(readOnly = true)
     public UserResponseDto authenticate(UserAuthenticationDto userAuthenticationDto, HttpServletResponse response) {
-        User user = this.getUserCacheByUserDtoImplements(userAuthenticationDto);
+        User user = this.getUserByUserDtoImplements(userAuthenticationDto);
 
         if (user != null) {
             String jwt = this.generateJwtByUserDtoImplements(userAuthenticationDto);
@@ -46,6 +47,25 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 
         throw new UserEntityNotFoundException("Can't find user by UserAuthenticationDto: " +
                 userAuthenticationDto.toString());
+    }
+
+    private User getUserByUserDtoImplements(UserDtoInterface userDto) {
+        CustomUserDetails customUserDetails = this.getCustomUserDetailsByUserDtoImplements(userDto);
+
+        return customUserDetails.getDomain();
+    }
+
+    private String generateJwtByUserDtoImplements(UserDtoInterface userDto) {
+        CustomUserDetails customUserDetails = this.getCustomUserDetailsByUserDtoImplements(userDto);
+
+        return jwtService.generateTokenByUser(customUserDetails.getDomain());
+    }
+
+    private CustomUserDetails getCustomUserDetailsByUserDtoImplements(UserDtoInterface userDto) {
+        Authentication signedAuthentication = authenticationManagerService
+                .createHttpUnauthorizedAuthentication(userDto);
+
+        return (CustomUserDetails) signedAuthentication.getPrincipal();
     }
 
     @Override
@@ -80,38 +100,31 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     }
 
     @Override
-    public Optional<UserResponseDto> getUserResponseDtoFromSecurityContext() {
-        CustomUserDetails customUserDetails = this.getCustomUserDetailsFromSecurityContext();
+    public Optional<UserResponseDto> getAuthedUserDataOrEmpty() {
+        boolean hasSecurityContextUserData = this.containsSecurityContextUserData();
 
-        if (customUserDetails != null) {
-            return Optional.of(userMapper.toResponseDto(customUserDetails.getCache()));
+        if (hasSecurityContextUserData) {
+            User userData = this.fetchUserDataFromSecurityContext();
+
+            return Optional.ofNullable(userMapper.toResponseDto(userData));
         }
 
         return Optional.empty();
     }
 
-    private String generateJwtByUserDtoImplements(UserDtoInterface userDto) {
-        CustomUserDetails customUserDetails = this.getCustomUserDetailsByUserDtoImplements(userDto);
+    private boolean containsSecurityContextUserData() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-        return jwtService.generateTokenByUser(customUserDetails.getCache());
+        return authentication != null &&
+                authentication.isAuthenticated() &&
+                !(authentication instanceof AnonymousAuthenticationToken);
     }
 
-    private User getUserCacheByUserDtoImplements(UserDtoInterface userDto) {
-        CustomUserDetails customUserDetails = this.getCustomUserDetailsByUserDtoImplements(userDto);
-
-        return customUserDetails.getCache();
-    }
-
-    private CustomUserDetails getCustomUserDetailsFromSecurityContext() {
-        return (CustomUserDetails) SecurityContextHolder.getContext()
+    private User fetchUserDataFromSecurityContext() {
+        return ((CustomUserDetails) SecurityContextHolder
+                .getContext()
                 .getAuthentication()
-                .getPrincipal();
-    }
-
-    private CustomUserDetails getCustomUserDetailsByUserDtoImplements(UserDtoInterface userDto) {
-        Authentication signedAuthentication = authenticationManagerService
-                .createHttpUnauthorizedAuthentication(userDto);
-
-        return (CustomUserDetails) signedAuthentication.getPrincipal();
+                .getPrincipal()
+        ).getDomain();
     }
 }
