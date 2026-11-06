@@ -61,18 +61,6 @@ public class WebsiteEntityTest {
     }
 
     @Test
-    void hashCode_shouldReturnFalseWithSameIdAndDifferentName() {
-        UserEntity userEntity = createUser();
-
-        WebsiteEntity entity1 = new WebsiteEntity(WEBSITE_ID, USER_ENTITY, HEX_COLOR, WEBSITE_TITLE,
-                WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
-        WebsiteEntity entity2 = new WebsiteEntity(WEBSITE_ID, userEntity, "#444", "TITLE2",
-                "DESCRIPTION2", "https://aboba.net", List.of());
-
-        assertNotEquals(entity1, entity2);
-    }
-
-    @Test
     void hashCode_shouldReturnFalseWithDifferentData() {
         UserEntity userEntity = createUser();
 

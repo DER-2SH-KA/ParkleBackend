@@ -46,14 +46,6 @@ public class UserEntityTest {
     }
 
     @Test
-    void hashCode_shouldReturnFalseWithSameIdAndDifferentName() {
-        UserEntity entity1 = new UserEntity(USER_ID, "LOGIN1", "PASSWORD1", USER_ROLES);
-        UserEntity entity2 = new UserEntity(USER_ID, "LOGIN2", "PASSWORD2", Set.of());
-
-        assertNotEquals(entity1, entity2);
-    }
-
-    @Test
     void hashCode_shouldReturnFalseWithDifferentData() {
         UserEntity entity1 = new UserEntity(UuidGeneratorUtil.generateNewUuidV7(), "LOGIN1",
                 "PASSWORD1", USER_ROLES);

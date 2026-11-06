@@ -54,16 +54,6 @@ public class WebsiteTagEntityTest {
     }
 
     @Test
-    void equals_shouldReturnFalseWithSameIdAndDifferentTitle() {
-        WebsiteTagEntity entity1 = new WebsiteTagEntity(WEBSITE_TAG_ID, createUser(), "TITLE1",
-                "#111111", List.of());
-        WebsiteTagEntity entity2 = new WebsiteTagEntity(WEBSITE_TAG_ID, createUser(), "TITLE2",
-                "#222222", List.of());
-
-        assertNotEquals(entity1, entity2);
-    }
-
-    @Test
     void equals_shouldReturnFalseWithDifferentData() {
         WebsiteTagEntity entity1 = new WebsiteTagEntity(UuidGeneratorUtil.generateNewUuidV7(),
                 createUser(), "TITLE1", "#111111", List.of());

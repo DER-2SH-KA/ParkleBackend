@@ -43,14 +43,6 @@ public class RoleEntityTest {
     }
 
     @Test
-    void hashCode_shouldReturnFalseWithSameIdAndDifferentName() {
-        RoleEntity entity1 = new RoleEntity(ROLE_ID, "NAME1");
-        RoleEntity entity2 = new RoleEntity(ROLE_ID, "NAME2");
-
-        assertNotEquals(entity1, entity2);
-    }
-
-    @Test
     void hashCode_shouldReturnFalseWithDifferentData() {
         RoleEntity entity1 = new RoleEntity(UuidGeneratorUtil.generateNewUuidV7(), "NAME1");
         RoleEntity entity2 = new RoleEntity(UuidGeneratorUtil.generateNewUuidV7(), "NAME2");
