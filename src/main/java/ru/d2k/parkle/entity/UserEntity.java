@@ -29,7 +29,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @ToString(of = {"id", "login", "roles"})
-@EqualsAndHashCode(of = {"id"})
+@EqualsAndHashCode(of = {"id", "login"})
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class UserEntity {
 

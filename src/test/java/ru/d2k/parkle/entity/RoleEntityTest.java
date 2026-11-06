@@ -1,58 +1,60 @@
 package ru.d2k.parkle.entity;
 
 import org.junit.jupiter.api.Test;
+import ru.d2k.parkle.utils.generator.UuidGeneratorUtil;
 import static ru.d2k.parkle.test.consts.TestConstants.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RoleEntityTest {
 
+    // create.
+    @Test
+    void create_checkCorrectAssignDataByFactoryMethod() {
+        RoleEntity entity = new RoleEntity(ROLE_ID, ROLE_NAME);
+
+        assertEquals(ROLE_ID, entity.getId());
+        assertEquals(ROLE_NAME, entity.getName());
+    }
+
     // hashCode.
     @Test
-    public void hashCode_shouldReturnEqualsHashCodeOfSameObject() {
-        RoleEntity role = new RoleEntity(ROLE_ID, ROLE_NAME);
+    void hashCode_shouldBeSameHashCodeWithSameDataInDifferentObjects() {
+        RoleEntity entity1 = new RoleEntity(ROLE_ID, ROLE_NAME);
+        RoleEntity entity2 = new RoleEntity(ROLE_ID, ROLE_NAME);
 
-        assertEquals(role.hashCode(), role.hashCode());
+        assertEquals(entity1.hashCode(), entity2.hashCode());
     }
 
     @Test
-    public void hashCode_shouldReturnEqualsHashCodeOfIdenticalObjectsId() {
-        RoleEntity role1 = new RoleEntity(ROLE_ID, "NAME1");
-        RoleEntity role2 = new RoleEntity(ROLE_ID, "NAME2");
+    void hashCode_shouldBeDifferentOfDifferentObjectWithDifferentData() {
+        RoleEntity entity1 = RoleEntity.create("NAME1");
+        RoleEntity entity2 = RoleEntity.create("NAME2");
 
-        assertEquals(role1.hashCode(), role2.hashCode());
-    }
-
-    /* TODO: Возвращает вместо 0 число 102. Вероятно, придётся переопределять методы equals и hashCode вручную.
-    *   Вот статья на Хабр для Hibernate, хоть в ней и сомневаюсь:
-    *   https://habr.com/ru/companies/haulmont/articles/836018/ */
-    @Test
-    public void hashCode_shouldReturn102WhenIdIsNull() {
-        RoleEntity role = new RoleEntity(null, ROLE_NAME);
-
-        // !! 102, а не 0, по каким-то причинам. !!
-        // Я из будущего: Hibernate и Lombok не ладят.
-        assertEquals(102, role.hashCode());
+        assertNotEquals(entity1.hashCode(), entity2.hashCode());
     }
 
     // equals.
     @Test
-    public void equals_shouldBeNotEqualWhenObjectIsNull() {
-        assertNotEquals(null, ROLE_ENTITY);
+    void hashCode_shouldReturnTrueWithSameData() {
+        RoleEntity entity1 = new RoleEntity(ROLE_ID, ROLE_NAME);
+        RoleEntity entity2 = new RoleEntity(ROLE_ID, ROLE_NAME);
+
+        assertEquals(entity1, entity2);
     }
 
     @Test
-    public void equals_shouldBeEqualsWhenObjectsIdAreIdentical() {
-        RoleEntity role1 = new RoleEntity(ROLE_ID, "TEMP1");
-        RoleEntity role2 = new RoleEntity(ROLE_ID, "TEMP2");
+    void hashCode_shouldReturnFalseWithSameIdAndDifferentName() {
+        RoleEntity entity1 = new RoleEntity(ROLE_ID, "NAME1");
+        RoleEntity entity2 = new RoleEntity(ROLE_ID, "NAME2");
 
-        assertEquals(role1, role2);
+        assertNotEquals(entity1, entity2);
     }
 
     @Test
-    public void equals_shouldBeNotEqualWhenOneOfObjectIdIsNull() {
-        RoleEntity role1 = new RoleEntity(ROLE_ID, "TEMP1");
-        RoleEntity role2 = new RoleEntity(null, "TEMP2");
+    void hashCode_shouldReturnFalseWithDifferentData() {
+        RoleEntity entity1 = new RoleEntity(UuidGeneratorUtil.generateNewUuidV7(), "NAME1");
+        RoleEntity entity2 = new RoleEntity(UuidGeneratorUtil.generateNewUuidV7(), "NAME2");
 
-        assertNotEquals(role1, role2);
+        assertNotEquals(entity1, entity2);
     }
 }

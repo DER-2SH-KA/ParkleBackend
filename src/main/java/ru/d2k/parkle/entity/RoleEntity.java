@@ -20,7 +20,7 @@ import java.util.UUID;
 @Table(name = "roles")
 @Getter
 @Setter
-@EqualsAndHashCode(of = "id")
+@EqualsAndHashCode
 @ToString(of = {"id", "name"})
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class RoleEntity {

@@ -1,68 +1,91 @@
 package ru.d2k.parkle.entity;
 
 import org.junit.jupiter.api.Test;
+import ru.d2k.parkle.model.domain.User;
+import ru.d2k.parkle.utils.generator.UuidGeneratorUtil;
+
+import java.util.List;
+
 import static ru.d2k.parkle.test.consts.TestConstants.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class WebsiteEntityTest {
 
+    // create.
+    @Test
+    void create_checkCorrectAssignDataByFactoryMethod() {
+        WebsiteEntity entity = new WebsiteEntity(WEBSITE_ID, USER_ENTITY, HEX_COLOR, WEBSITE_TITLE,
+                WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
+
+        assertEquals(WEBSITE_ID, entity.getId());
+        assertEquals(USER_ENTITY.getId(), entity.getUser().getId());
+        assertEquals(HEX_COLOR, entity.getHexColor());
+        assertEquals(WEBSITE_TITLE, entity.getTitle());
+        assertEquals(WEBSITE_DESCRIPTION, entity.getDescription());
+        assertEquals(WEBSITE_URL, entity.getUrl());
+        assertIterableEquals(WEBSITE_TAGS, entity.getTags());
+    }
+
     // hashCode.
     @Test
-    public void hashCode_shouldReturnEqualsHashCodeOfSameObject() {
-        WebsiteEntity website = new WebsiteEntity(WEBSITE_ID, USER_ENTITY, HEX_COLOR,
-                WEBSITE_TITLE, WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
+    void hashCode_shouldBeSameHashCodeWithSameDataInDifferentObjects() {
+        WebsiteEntity entity1 = new WebsiteEntity(WEBSITE_ID, USER_ENTITY, HEX_COLOR, WEBSITE_TITLE,
+                WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
+        WebsiteEntity entity2 = new WebsiteEntity(WEBSITE_ID, USER_ENTITY, HEX_COLOR, WEBSITE_TITLE,
+                WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
 
-        assertEquals(website.hashCode(), website.hashCode());
+        assertEquals(entity1.hashCode(), entity2.hashCode());
     }
 
     @Test
-    public void hashCode_shouldReturnEqualsHashCodeOfIdenticalObjectsId() {
-        WebsiteEntity website1 = new WebsiteEntity(WEBSITE_ID, USER_ENTITY,
-                HEX_COLOR, "title1", "description1", WEBSITE_URL,
-                WEBSITE_TAGS);
-        WebsiteEntity website2 = new WebsiteEntity(WEBSITE_ID, USER_ENTITY,
-                HEX_COLOR, "title2", "description3", WEBSITE_URL,
-                WEBSITE_TAGS);
+    void hashCode_shouldBeDifferentOfDifferentObjectWithDifferentData() {
+        UserEntity userEntity = createUser();
 
-        assertEquals(website1.hashCode(), website2.hashCode());
-    }
+        WebsiteEntity entity1 = WebsiteEntity.create(USER_ENTITY, HEX_COLOR, WEBSITE_TITLE,
+                WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
+        WebsiteEntity entity2 = WebsiteEntity.create(userEntity, "#444", "TITLE2",
+                "DESCRIPTION2", "https://aboba.net", List.of());
 
-    /* TODO: Возвращает вместо 0 число 102. Вероятно, придётся переопределять методы equals и hashCode вручную.
-     *   Вот статья на Хабр для Hibernate, хоть в ней и сомневаюсь:
-     *   https://habr.com/ru/companies/haulmont/articles/836018/ */
-    @Test
-    public void hashCode_shouldReturn102WhenIdIsNull() {
-        WebsiteEntity website = new WebsiteEntity(null, USER_ENTITY, HEX_COLOR,
-                WEBSITE_TITLE, WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
-
-        assertEquals(102, website.hashCode());
+        assertNotEquals(entity1.hashCode(), entity2.hashCode());
     }
 
     // equals.
     @Test
-    public void equals_shouldBeNotEqualWhenObjectIsNull() {
-        assertNotEquals(null, WEBSITE_ENTITY);
+    void hashCode_shouldReturnTrueWithSameData() {
+        WebsiteEntity entity1 = new WebsiteEntity(WEBSITE_ID, USER_ENTITY, HEX_COLOR, WEBSITE_TITLE,
+                WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
+        WebsiteEntity entity2 = new WebsiteEntity(WEBSITE_ID, USER_ENTITY, HEX_COLOR, WEBSITE_TITLE,
+                WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
+
+        assertEquals(entity1, entity2);
     }
 
     @Test
-    public void equals_shouldBeEqualsWhenObjectsIdAreIdentical() {
-        WebsiteEntity website1 = new WebsiteEntity(WEBSITE_ID, USER_ENTITY, HEX_COLOR,
-                "title1", "description1", "https://example.com1",
-                WEBSITE_TAGS);
-        WebsiteEntity website2 = new WebsiteEntity(WEBSITE_ID, USER_ENTITY, HEX_COLOR,
-                "title2", "description2", "https://example.com3",
-                WEBSITE_TAGS);
+    void hashCode_shouldReturnFalseWithSameIdAndDifferentName() {
+        UserEntity userEntity = createUser();
 
-        assertEquals(website1, website2);
+        WebsiteEntity entity1 = new WebsiteEntity(WEBSITE_ID, USER_ENTITY, HEX_COLOR, WEBSITE_TITLE,
+                WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
+        WebsiteEntity entity2 = new WebsiteEntity(WEBSITE_ID, userEntity, "#444", "TITLE2",
+                "DESCRIPTION2", "https://aboba.net", List.of());
+
+        assertNotEquals(entity1, entity2);
     }
 
     @Test
-    public void equals_shouldBeNotEqualWhenOneOfObjectIdIsNull() {
-        WebsiteEntity website1 = new WebsiteEntity(WEBSITE_ID, USER_ENTITY, HEX_COLOR,
-                WEBSITE_TITLE, WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
-        WebsiteEntity website2 = new WebsiteEntity(null, USER_ENTITY, HEX_COLOR,
-                WEBSITE_TITLE, WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
+    void hashCode_shouldReturnFalseWithDifferentData() {
+        UserEntity userEntity = createUser();
 
-        assertNotEquals(website1, website2);
+        WebsiteEntity entity1 = new WebsiteEntity(WEBSITE_ID, USER_ENTITY, HEX_COLOR, WEBSITE_TITLE,
+                WEBSITE_DESCRIPTION, WEBSITE_URL, WEBSITE_TAGS);
+        WebsiteEntity entity2 = new WebsiteEntity(UuidGeneratorUtil.generateNewUuidV7(), userEntity,
+                "#444", "TITLE2", "DESCRIPTION2", "https://aboba.net",
+                List.of());
+
+        assertNotEquals(entity1, entity2);
+    }
+
+    private UserEntity createUser() {
+        return UserEntity.create("LOGIN2", "PASSWORD1", USER_ROLES);
     }
 }
