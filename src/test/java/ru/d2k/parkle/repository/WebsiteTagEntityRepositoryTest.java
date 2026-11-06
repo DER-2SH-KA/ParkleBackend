@@ -6,9 +6,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import ru.d2k.parkle.entity.RoleEntity;
+import ru.d2k.parkle.entity.UserEntity;
 import ru.d2k.parkle.entity.WebsiteTagEntity;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static ru.d2k.parkle.test.consts.TestConstants.*;
 
@@ -86,6 +90,9 @@ class WebsiteTagEntityRepositoryTest extends AbstractPostgresContainer {
 
     private void persistAndFlushUserEntity() {
         testEntityManager.persistAndFlush(ROLE_ENTITY);
-        testEntityManager.persistAndFlush(USER_ENTITY);
+
+        Set<RoleEntity> roles = Set.of(ROLE_ENTITY);
+        UserEntity user = new UserEntity(USER_ID, USER_LOGIN, USER_PASSWORD, roles);
+        testEntityManager.persistAndFlush(user);
     }
 }

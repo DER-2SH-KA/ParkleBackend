@@ -1,14 +1,16 @@
 package ru.d2k.parkle.repository;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import ru.d2k.parkle.entity.RoleEntity;
+import ru.d2k.parkle.entity.UserEntity;
 import ru.d2k.parkle.entity.WebsiteEntity;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
 import static ru.d2k.parkle.test.consts.TestConstants.*;
 
@@ -104,7 +106,11 @@ class WebsiteEntityRepositoryTest extends AbstractPostgresContainer {
 
     private void persistAndFlushUserEntityAndWebsiteTag() {
         testEntityManager.persistAndFlush(ROLE_ENTITY);
-        testEntityManager.persistAndFlush(USER_ENTITY);
+
+        Set<RoleEntity> roles = Set.of(ROLE_ENTITY);
+        UserEntity user = new UserEntity(USER_ID, USER_LOGIN, USER_PASSWORD, roles);
+        testEntityManager.persistAndFlush(user);
+
         testEntityManager.persistAndFlush(WEBSITE_TAG_ENTITY);
     }
 }
