@@ -26,7 +26,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @ToString(of = {"id", "user", "hexColor", "title", "description", "url"})
-@EqualsAndHashCode
+@EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class WebsiteEntity {
 
