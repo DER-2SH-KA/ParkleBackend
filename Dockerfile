@@ -9,10 +9,9 @@ RUN ["chmod", "+x", "mvnw"]
 COPY pom.xml .
 RUN ["./mvnw", "dependency:go-offline"]
 
+FROM builder AS package
 # Копирование кода прокта.
 COPY src/ src/
-
-FROM builder AS package
 RUN ["./mvnw", "clean", "package", "-DskipTests"]
 
 FROM eclipse-temurin:21-jre-alpine-3.22 AS prod
