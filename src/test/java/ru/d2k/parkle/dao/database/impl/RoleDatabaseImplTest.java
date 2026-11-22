@@ -1,11 +1,10 @@
-package ru.d2k.parkle.dao.database.role;
+package ru.d2k.parkle.dao.database.impl;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import ru.d2k.parkle.dao.database.impl.RoleDatabaseImpl;
 import ru.d2k.parkle.entity.RoleEntity;
 import ru.d2k.parkle.repository.RoleEntityRepository;
 import java.util.List;
