@@ -5,7 +5,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import ru.d2k.parkle.entity.RoleEntity;
 import ru.d2k.parkle.entity.UserEntity;
 import ru.d2k.parkle.repository.UserEntityRepository;
 import java.util.List;
@@ -17,7 +16,6 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class UserDatabaseImplTest {
 
-    private static final List<RoleEntity> ROLES = List.of(ROLE_ENTITY);
     private static final List<UserEntity> USERS = List.of(USER_ENTITY);
 
     @Mock
@@ -111,7 +109,7 @@ class UserDatabaseImplTest {
 
         verify(repository).getReferenceById(USER_ID);
         assertNotNull(reference);
-        assertNotNull(reference.getId());
+        assertEquals(USER_ID, reference.getId());
     }
 
     // deleteById.
